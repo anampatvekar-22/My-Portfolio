@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <h1 class="logo">Portfolio</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h2>Hello, I'm <span>Anam Nayim Patvekar</span></h2>
+        <h3 class="typing"></h3>
+        <p>Computer Science student passionate about programming and building real-world projects.</p>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="hero-img">
+        <img src="photo.jpeg" alt="profile">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="glass">
+    <h2>About Me</h2>
+    <p>
+I am a second-year Computer Science engineering student with a strong foundation in 
+programming and software development. I have experience working with C, Python, and Java (OOP), 
+along with front-end web development using HTML and CSS.
+
+I enjoy building practical applications that solve real-world problems, such as database-driven 
+systems using JDBC and user-friendly web interfaces. I am continuously improving my problem-solving 
+skills and exploring new technologies to become a skilled software developer.
+
+Currently, I am focused on strengthening my core concepts and gaining hands-on experience 
+through projects and internships.
+</p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project-container">
+        <div class="project-card">
+          
+   <h3>Energy Harvesting Green Footing System</h3>
+<p>
+Integrated a rotating door-based energy generation system with a green footing design 
+to create a sustainable solution for energy-efficient buildings.
+</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Carbon Capturing Bricks</h3>
+<p>
+Developed an eco-friendly brick model designed to capture and reduce carbon dioxide 
+from the environment. This project focuses on sustainable construction and aims to 
+minimize the carbon footprint of building materials.
+</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="glass">
+    <h2>Contact Me</h2>
+    <p>Email:anampatvekar@gmail.com</p>
+    <p>Phone: +91 9623255009</p>
+    <p>GitHub:https://github.com/anampatvekar-22</p>
+</section>
+
+<!-- JS for typing -->
+<script>
+const text = [
+  "Computer Science Student",
+  "Programming Enthusiast",
+  "Tech Learner"
+];
+let i = 0, j = 0, current = "", isDeleting = false;
+
+function type() {
+    current = text[i];
+    
+    if (!isDeleting) {
+        document.querySelector(".typing").textContent = current.substring(0, j++);
+        if (j > current.length) {
+            isDeleting = true;
+            setTimeout(type, 1000);
+            return;
+        }
+    } else {
+        document.querySelector(".typing").textContent = current.substring(0, j--);
+        if (j == 0) {
+            isDeleting = false;
+            i = (i + 1) % text.length;
+        }
+    }
+    setTimeout(type, isDeleting ? 50 : 100);
+}
+
+type();
+</script>
+
+</body>
+</html>
